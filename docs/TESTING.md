@@ -16,11 +16,29 @@ pip install -r Code_Knowledge_Graphs/requirements.txt
 
 ```bash
 python Code_Knowledge_Graphs/main.py Code_Knowledge_Graphs
-# 输出文件位于目标目录：
-# - Code_Knowledge_Graphs/code_knowledge_graph.graphml
-# - Code_Knowledge_Graphs/report.md
-# - Code_Knowledge_Graphs/report.json
+# 输出文件默认位于统一目录：
+# - Code_Knowledge_Graphs/ckg_output/code_knowledge_graph.graphml
+# - Code_Knowledge_Graphs/ckg_output/report.md
+# - Code_Knowledge_Graphs/ckg_output/report.json
 ```
+
+## 统一输出目录与配置
+
+- 默认输出目录：`ckg_output`（位于被分析项目路径下）。
+- 可通过 CLI 指定输出目录：
+
+```bash
+python Code_Knowledge_Graphs/main.py Code_Knowledge_Graphs --output-dir my_outputs
+# 若提供相对路径，则相对于被分析项目路径解析：
+# - Code_Knowledge_Graphs/my_outputs/code_knowledge_graph.graphml
+# - Code_Knowledge_Graphs/my_outputs/report.md
+# - Code_Knowledge_Graphs/my_outputs/report.json
+
+# 也可提供绝对路径（将直接使用该目录）：
+python Code_Knowledge_Graphs/main.py Code_Knowledge_Graphs --output-dir /tmp/ckg_out
+```
+
+- 测试用例已验证：默认与自定义输出目录均能生成非空图与报告。
 
 运行测试
 

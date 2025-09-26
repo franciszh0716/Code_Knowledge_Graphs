@@ -90,17 +90,18 @@ def test_pipeline_simple_repo(tmp_path):
     src = FIXTURES / "simple_repo" / "mod.py"
     dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
 
-    # Act
+    # Act (default unified dir: ckg_output under project path)
     analyze_project(str(target))
 
     # Assert: outputs exist and graph has nodes
-    graph_path = target / "code_knowledge_graph.graphml"
+    outdir = target / "ckg_output"
+    graph_path = outdir / "code_knowledge_graph.graphml"
     assert graph_path.exists(), "GraphML should be generated"
     g = nx.read_graphml(str(graph_path))
     assert len(g.nodes) > 0
 
-    md = target / "report.md"
-    js = target / "report.json"
+    md = outdir / "report.md"
+    js = outdir / "report.json"
     assert md.exists() and js.exists(), "Reports should be generated"
     assert "# Code Analysis Report" in md.read_text(encoding="utf-8")
 
@@ -118,7 +119,7 @@ def test_pipeline_nested_repo(tmp_path):
     analyze_project(str(target))
 
     # Assert: verify IMPORTS edges exist in graph
-    g = nx.read_graphml(str(target / "code_knowledge_graph.graphml"))
+    g = nx.read_graphml(str(target / "ckg_output" / "code_knowledge_graph.graphml"))
     has_imports_edge = any(d.get("type") == "IMPORTS" for _, _, d in g.edges(data=True))
     assert has_imports_edge, "Expected at least one IMPORTS edge"
 
@@ -131,9 +132,32 @@ def test_pipeline_empty_repo(tmp_path):
     # Act
     analyze_project(str(target))
 
-    # Assert: no python files -> empty reports exist
-    md = target / "report.md"
-    js = target / "report.json"
+    # Assert: no python files -> empty reports exist under default unified dir
+    outdir = target / "ckg_output"
+    md = outdir / "report.md"
+    js = outdir / "report.json"
     assert md.exists() and js.exists(), "Empty reports should be generated"
     assert "No issues found" in md.read_text(encoding="utf-8")
     assert js.read_text(encoding="utf-8").strip() == "[]"
+
+
+def test_pipeline_output_dir_override(tmp_path):
+    # Arrange: copy fixture folder into temp dir
+    target = tmp_path / "override_repo"
+    os.makedirs(target, exist_ok=True)
+    dst = target / "mod.py"
+    src = FIXTURES / "simple_repo" / "mod.py"
+    dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+
+    # Act: use custom relative output dir
+    custom_out = "my_outputs"
+    analyze_project(str(target), output_dir=custom_out)
+
+    # Assert: files under the override directory
+    outdir = target / custom_out
+    graph_path = outdir / "code_knowledge_graph.graphml"
+    md = outdir / "report.md"
+    js = outdir / "report.json"
+    assert graph_path.exists() and md.exists() and js.exists()
+    g = nx.read_graphml(str(graph_path))
+    assert len(g.nodes) > 0
