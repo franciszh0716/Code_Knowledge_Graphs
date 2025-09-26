@@ -40,3 +40,25 @@ pytest -q Code_Knowledge_Graphs/tests
 
 常见问题
 - `tree_sitter_language_pack` 版本与 `tree_sitter` 有兼容性约束，已在 requirements 中锁定为兼容版本。如需升级请同步升级二者并验证 API 行为（尤其是 Query.captures 返回类型）。
+
+## 一键运行测试
+
+提供跨平台的一键测试脚本，统一从仓库根目录（Code_Knowledge_Graphs）执行。
+
+- Unix/macOS：
+  - 运行：`bash scripts/run_tests.sh`
+  - 可选参数：
+    - `--recreate-venv` 重新创建 `.venv`
+    - `--no-venv` 跳过虚拟环境（直接使用系统 Python）
+- Windows：
+  - 运行：`scripts\run_tests.bat`
+  - 可选参数：与 Unix/macOS 相同
+- Makefile：
+  - 运行：`make test`
+  - 行为：优先调用 `scripts/run_tests.sh`；不可用时回退到 `python -m pytest -q Code_Knowledge_Graphs/tests`（若该路径不可用将继续尝试 `tests`）
+
+说明
+- Python 版本：建议使用 Python 3.11（与现有依赖和测试已验证匹配）。
+- 虚拟环境：脚本默认在仓库根创建或使用 `.venv`；如需强制重建，使用 `--recreate-venv`；如不希望使用 venv，传入 `--no-venv`。
+- 依赖安装：脚本自动执行 `pip install -r requirements.txt`。
+- 测试路径：脚本会优先使用本仓库内 `tests` 目录；也兼容工作区根路径风格 `Code_Knowledge_Graphs/tests`。
