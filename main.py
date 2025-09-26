@@ -31,9 +31,11 @@ def analyze_project(project_path: str):
         print("No Python files found in the specified directory.")
         # 生成空报告
         reporter = Reporter([])
-        reporter.to_markdown("report.md")
-        reporter.to_json("report.json")
-        print("Empty reports generated: report.md, report.json")
+        md_path = os.path.join(project_path, "report.md")
+        json_path = os.path.join(project_path, "report.json")
+        reporter.to_markdown(md_path)
+        reporter.to_json(json_path)
+        print(f"Empty reports generated: {md_path}, {json_path}")
         return
     
     print(f"Parsed {len(usn_modules)} files successfully.")
@@ -48,7 +50,7 @@ def analyze_project(project_path: str):
         print(f"ERROR in graph building: {e}")
         return
 
-    output_graph_path = "code_knowledge_graph.graphml"
+    output_graph_path = os.path.join(project_path, "code_knowledge_graph.graphml")
     try:
         nx.write_graphml(ckg, output_graph_path)
         print(f"Knowledge graph exported to {output_graph_path}")
@@ -78,9 +80,11 @@ def analyze_project(project_path: str):
     # 5. 生成报告
     print("\n--- Phase 5: Generating reports ---")
     reporter = Reporter(findings)
-    reporter.to_markdown("report.md")
-    reporter.to_json("report.json")
-    print("Analysis complete. Reports generated: report.md, report.json")
+    md_path = os.path.join(project_path, "report.md")
+    json_path = os.path.join(project_path, "report.json")
+    reporter.to_markdown(md_path)
+    reporter.to_json(json_path)
+    print(f"Analysis complete. Reports generated: {md_path}, {json_path}")
     print(f"Knowledge graph file: {output_graph_path}")
 
 if __name__ == "__main__":

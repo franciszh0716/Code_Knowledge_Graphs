@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "type": "HighComplexityFunction",
+    "message": "Function '_resolve_and_add_calls' has high cyclomatic complexity (14).",
+    "filepath": "Code_Knowledge_Graphs/graph_builder.py",
+    "start_line": 121,
+    "severity": "Medium",
+    "context": {
+      "complexity": 14,
+      "pagerank": 0.0225
+    }
+  },
+  {
+    "type": "HighComplexityFunction",
+    "message": "Function 'analyze_project' has high cyclomatic complexity (15).",
+    "filepath": "Code_Knowledge_Graphs/main.py",
+    "start_line": 10,
+    "severity": "Medium",
+    "context": {
+      "complexity": 15,
+      "pagerank": 0.018
+    }
+  },
+  {
+    "type": "HighComplexityFunction",
+    "message": "Function 'parse_to_usn' has high cyclomatic complexity (17).",
+    "filepath": "Code_Knowledge_Graphs/parser.py",
+    "start_line": 96,
+    "severity": "Medium",
+    "context": {
+      "complexity": 17,
+      "pagerank": 0.018
+    }
+  }
+]
